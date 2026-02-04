@@ -170,9 +170,12 @@ class AdminPanel {
     this.loginForm.addEventListener('submit', (e) => this.handleLogin(e));
     this.logoutBtn.addEventListener('click', () => this.handleLogout());
 
-    // Tab switching
-    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => this.switchTab(e.target.dataset.tab));
+    // Tab switching - use .admin-nav-item which exists in HTML
+    document.querySelectorAll('.admin-nav-item').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const tab = e.currentTarget.dataset.tab;
+        if (tab) this.switchTab(tab);
+      });
     });
   }
 
@@ -181,7 +184,7 @@ class AdminPanel {
       tab.classList.remove('active');
     });
 
-    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+    document.querySelectorAll('.admin-nav-item').forEach(btn => {
       btn.classList.remove('active');
     });
 
@@ -1649,24 +1652,8 @@ function initSidebar() {
         const pinned = sidebar.classList.contains('pinned');
         localStorage.setItem('sidebarPinned', pinned);
     });
-    
-    // Update navigation to use new class names (replace old .admin-tab-btn logic)
-    document.querySelectorAll('.admin-nav-item').forEach(item => {
-        item.addEventListener('click', function() {
-            document.querySelectorAll('.admin-nav-item').forEach(i => i.classList.remove('active'));
-            this.classList.add('active');
-            
-            const tab = this.getAttribute('data-tab');
-            document.querySelectorAll('.admin-tab-content').forEach(content => {
-                content.classList.remove('active');
-            });
-            
-            const activeContent = document.getElementById(tab + 'Tab');
-            if (activeContent) {
-                activeContent.classList.add('active');
-            }
-        });
-    });
+
+    // Note: Tab switching is handled by AdminPanel.setupEventListeners()
 }
 
 
