@@ -7,8 +7,9 @@
     min-height: 100vh;
     margin: 0;
     padding: 0;
-    font-family: 'Avenir Next', 'Avenir', -apple-system, system-ui, sans-serif;}
+    font-family: 'Avenir Next', 'Avenir', -apple-system, system-ui, sans-serif;
     font-size: 14px;
+}
 
 /* ==================== LEFT SIDEBAR ==================== */
 .admin-sidebar {
@@ -387,8 +388,9 @@
         margin-left: 0;
         padding: 20px;
     }
+}
 
-    /* ==================== TAB CONTENT VISIBILITY ==================== */
+/* ==================== TAB CONTENT VISIBILITY ==================== */
 
 .admin-tab-content {
     display: none;
@@ -396,5 +398,4 @@
 
 .admin-tab-content.active {
     display: block;
-}
 }
